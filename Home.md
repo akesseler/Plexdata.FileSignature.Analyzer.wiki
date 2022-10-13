@@ -46,7 +46,7 @@ instance a version number within a file signature. Such a version number might b
 particular file signature and can vary from file to file.
 
 Furthermore, files with _Byte Order Mark_ (BOM) are also supported. This means each of following BOM 
-sequences are skipped automatically.
+sequences is skipped automatically during file analyzation.
 
 |Bytes|Name|
 |---|---|
@@ -66,8 +66,8 @@ this might change in future versions.
 
 #### Simple Usage
 
-The example below shows how to use the _Plexdata File Signature Analyzer_ together with all 
-predefined default signatures.
+Example below shows how to use the _Plexdata File Signature Analyzer_ together with all 
+predefined default signature setups.
 
 ```
 private void Run()
@@ -84,12 +84,12 @@ private void Run()
 ```
 
 As shown above, the _Plexdata File Signature Analyzer_ just uses the list of default signatures by 
-getting them from the `IFileSignatureFactory`. For more information about supported default signatures 
-see section [Signatures](#signatures).
+getting them from `IFileSignatureFactory`. See also section [Signatures](#signatures) for more 
+information about supported default signatures.
 
 ### Signature Configuration
 
-In this example is shown how to define an own signature list as well as how to use it with together with 
+In this example is shown how to define an own signature list as well as how to use it together with 
 the _Plexdata File Signature Analyzer_ library. 
 
 ```
@@ -119,42 +119,42 @@ private void Run()
 
 The only thing to do is to create an own list of instances of `IFileSignature` and to provide 
 it as parameter of method call `Analyze()`. Such a user defined signature list could come from 
-a configuration file. for example.
+a configuration file, for example.
 
 ### Using Placeholders
 
 _Placeholder_ means that a portion of a file signature shall be ignored during file analyzation.
-For this purpose such a file signature includes the wildcard _Question Mark_ (`?`) for a complete 
-byte or just for one nibble. See below how to use signature placeholders.
+For this purpose such a file signature includes the wildcard _Question Mark_ (`?`), either for a 
+complete byte or just for one nibble. See below how to use signature placeholders.
 
 Signature with one byte to ignore.
 
 ```
-new FileSignature() { Signature = "FF D8 FF E1 ?? 42 45 78 69 66 00 00" }
+Signature = "FF D8 FF E1 ?? 42 45 78 69 66 00 00"
 ```
 
 Signature with two bytes to ignore.
 
 ```
-new FileSignature() { Signature = "FF D8 FF E1 ?? ?? 45 78 69 66 00 00" }
+Signature = "FF D8 FF E1 ?? ?? 45 78 69 66 00 00"
 ```
 
 Signature with two bytes to ignore at different positions.
 
 ```
-new FileSignature() { Signature = "FF D8 FF E1 ?? 45 78 69 66 00 ?? 00" }
+Signature = "FF D8 FF E1 ?? 45 78 69 66 00 ?? 00"
 ```
 
 Signature with one upper nibble to ignore.
 
 ```
-new FileSignature() { Signature = "FF D8 FF E1 ?0 42 45 78 69 66 00 00" }
+Signature = "FF D8 FF E1 ?0 42 45 78 69 66 00 00"
 ```
 
 Signature with one lower nibble to ignore.
 
 ```
-new FileSignature() { Signature = "FF D8 FF E1 0? 42 45 78 69 66 00 00" }
+Signature = "FF D8 FF E1 0? 42 45 78 69 66 00 00"
 ```
 
 For sure, a signature like `"?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??"` does not make any sense, 
@@ -162,12 +162,12 @@ except you want to check that the length of a file is at least 12 bytes.
 
 #### Dependency Injection <a name="dependencies"></a>
 
-In this section it is wanted to show how _Plexdata File Signature Analyzer_ can be used together with 
-_Dependency Injection_. The example below uses `IServiceCollection` as dependency container as well as 
-a typical container registration extension method.
+In this section it is wanted to show how the _Plexdata File Signature Analyzer_ can be used together 
+with _Dependency Injection_. The example below uses an instance of `IServiceCollection` as dependency 
+container as well as a typical container registration extension method.
 
-The scenario discussed below shows the registration of a simple _Console_ program as well as all interfaces of 
-the _Plexdata File Signature Analyzer_.
+The scenario discussed below shows the registration of a simple _Console_ program as well as all 
+interfaces of the _Plexdata File Signature Analyzer_.
 
 ```
 class Program
@@ -206,15 +206,15 @@ class Program
 As show above, first of all an instance of `IServiceCollection` is created and class `Program` is 
 registered as _Transient_. Thereafter, extension method `RegisterSignatureAnalyzer()` is called which 
 automatically does the registration of all interfaces of the _Plexdata File Signature Analyzer_. 
-Finally, class `Program` is instantiated and executed just by calling `provider.GetService<Program>().Run();` 
+Finally, class `Program` is instantiated and executed just by calling `provider.GetService<Program>().Run()`. 
 The rest is done by the container injector.
 
 ### Signatures <a name="signatures"></a>
 
-In this section please find the list of all default file signatures supported by this library at 
-the moment. Right here please note, the list below is incomplete and just supports pretty common 
-file types. More information about other file signatures can be found on the Internet as well as 
-on [Wikipedia](https://en.wikipedia.org/wiki/List_of_file_signatures).
+In this section please find the list of all default file signatures, at the moment supported by this 
+library. Right here please note, the list below is incomplete and just supports pretty common file 
+types. More information about other file signatures can be found on the Internet as well as on 
+[Wikipedia](https://en.wikipedia.org/wiki/List_of_file_signatures).
 
 |Signature|Offset|Name|Extensions|Remarks|
 |---|---|---|---|---|
