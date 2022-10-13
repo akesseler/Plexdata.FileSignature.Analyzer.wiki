@@ -107,7 +107,8 @@ this might change in future versions.
 1. [Downloads](#downloads)
 1. [Documentation](#documentation)
 
-### Default File Signatures [](#){name=default-signatures}
+<div id="default-signatures"/>
+### Default File Signatures
 
 In this section please find a list of all default file signatures supported at the moment.
 
@@ -160,8 +161,8 @@ In this section please find a list of all default file signatures supported at t
 |1F 8B|0|GZIP File|.gz .tar.gz|GZIP compressed file|
 |FD 37 7A 58 5A 00|0|XZ File|.xz .tar.xz|XZ compression utility using LZMA2 compression|
 
-
-### Examples [](#){name=examples}
+<div id="examples"/>
+### Examples
 
 #### Simple Usage
 
@@ -267,21 +268,25 @@ public ISettingsReader<ProjectSettings> Reader { get; set; }
 public ISettingsWriter<ProjectSettings> Writer { get; set; }
 ```
 
-### Framework [](#){name=framework}
+<div id="framework"/>
+### Framework
 
 Current target framework of this library is the _.NET Standard v2.0_.
 
-### Licensing [](#){name=licensing}
+<div id="licensing"/>
+### Licensing
 
 The software has been published under the terms of _MIT License_.
 
-### Downloads [](#){name=downloads}
+<div id="downloads"/>
+### Downloads
 
 The latest release can be obtained from [https://github.com/akesseler/Plexdata.FileSignature.Analyzer/releases/latest](https://github.com/akesseler/Plexdata.FileSignature.Analyzer/releases/latest).
 
 The main branch can be downloaded as ZIP from [https://github.com/akesseler/Plexdata.FileSignature.Analyzer/archive/master.zip](https://github.com/akesseler/Plexdata.FileSignature.Analyzer/archive/master.zip).
 
-### Documentation [](#){name=documentation}
+<div id="documentation"/>
+### Documentation
 
 The documentation with an overview, an introduction as well as examples is available under [https://akesseler.github.io/Plexdata.FileSignature.Analyzer](https://akesseler.github.io/Plexdata.FileSignature.Analyzer/).
 
