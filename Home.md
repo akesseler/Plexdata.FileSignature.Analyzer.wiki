@@ -107,7 +107,7 @@ this might change in future versions.
 1. [Downloads](#downloads)
 1. [Documentation](#documentation)
 
-### Default File Signatures <div id="default-signatures"/>
+### Default File Signatures <a name="default-signatures"></a>
 
 In this section please find a list of all default file signatures supported at the moment.
 
@@ -160,8 +160,7 @@ In this section please find a list of all default file signatures supported at t
 |1F 8B|0|GZIP File|.gz .tar.gz|GZIP compressed file|
 |FD 37 7A 58 5A 00|0|XZ File|.xz .tar.xz|XZ compression utility using LZMA2 compression|
 
-<div id="examples"/>
-### Examples
+### Examples <a name="examples"></a>
 
 #### Simple Usage
 
