@@ -107,8 +107,7 @@ this might change in future versions.
 1. [Downloads](#downloads)
 1. [Documentation](#documentation)
 
-<div id="default-signatures"/>
-### Default File Signatures
+### Default File Signatures <div id="default-signatures"/>
 
 In this section please find a list of all default file signatures supported at the moment.
 
