@@ -73,7 +73,7 @@ The _Plexdata File Signature Analyzer_ is a utility to analyze binary signatures
 
 1. [Licensing](#licensing)
 1. [Framework](#framework)
-1. [Features] (#features)
+1. [Features](#features)
 1. [Examples](#examples)
 1. [Signatures](#signatures)
 1. [Downloads](#downloads)
