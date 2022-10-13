@@ -13,39 +13,6 @@
   </a>
 </p>
 
-
-
-
-
-
-
-
-
-
-Configuration 
-
-FileType {
-	Name: String/optional
-	Description: String/optional
-	Signatures [
-		Signature: String as byte representation XX XX ?? ?? ?? XX => XX = Hex value, ?? Placeholder (ignore chars)
-		Endianness: (little-endian), (big-endian), Unknown/Unspecified
-	]
-	Extensions [
-		String list of possibly assigned file extensions
-	]
-}
-
-see: https://en.wikipedia.org/wiki/List_of_file_signatures
-
-
-
-
-
-
-
-
-
 ## Plexdata File Signature Analyzer
 
 The idea is to have a tool that checks the file content for a particular byte sequence to verify 
@@ -63,7 +30,6 @@ such a utility that analyzes binary signatures of any file type.
 1. [Downloads](#downloads)
 1. [Known Issues](#issues)
 1. [Visions](#visions)
-
 
 ### Licensing <a name="licensing"></a>
 
@@ -155,6 +121,44 @@ The only thing to do is to create an own list of instances of `IFileSignature` a
 it as parameter of method call `Analyze()`. Such a user defined signature list could come from 
 a configuration file. for example.
 
+### Using Placeholders
+
+_Placeholder_ means that a portion of a file signature shall be ignored during file analyzation.
+For this purpose such a file signature includes the wildcard _Question Mark_ (`?`) for a complete 
+byte or just for one nibble. See below how to use signature placeholders.
+
+Signature with one byte to ignore.
+
+```
+new FileSignature() { Signature = "FF D8 FF E1 ?? 42 45 78 69 66 00 00" }
+```
+
+Signature with two bytes to ignore.
+
+```
+new FileSignature() { Signature = "FF D8 FF E1 ?? ?? 45 78 69 66 00 00" }
+```
+
+Signature with two bytes to ignore at different positions.
+
+```
+new FileSignature() { Signature = "FF D8 FF E1 ?? 45 78 69 66 00 ?? 00" }
+```
+
+Signature with one upper nibble to ignore.
+
+```
+new FileSignature() { Signature = "FF D8 FF E1 ?0 42 45 78 69 66 00 00" }
+```
+
+Signature with one lower nibble to ignore.
+
+```
+new FileSignature() { Signature = "FF D8 FF E1 0? 42 45 78 69 66 00 00" }
+```
+
+For sure, a signature like `"?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??"` does not make any sense, 
+except you want to check that the length of a file is at least 12 bytes.
 
 #### Dependency Injection <a name="dependencies"></a>
 
