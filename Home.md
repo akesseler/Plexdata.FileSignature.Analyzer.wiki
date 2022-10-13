@@ -100,65 +100,12 @@ this might change in future versions.
 
 ## Table of Contents
 
-1. [Default File Signatures](#default-signatures)
 1. [Examples](#examples)
+1. [Signatures](#signatures)
 1. [Framework](#framework)
 1. [Licensing](#licensing)
 1. [Downloads](#downloads)
 1. [Documentation](#documentation)
-
-### Default File Signatures <a name="default-signatures"></a>
-
-In this section please find a list of all default file signatures supported at the moment.
-
-|Signature|Offset|Name|Extensions|Remarks|
-|---|---|---|---|---|
-|4D 5A|0|Executable|.exe .scr .sys .dll .fon .cpl .iec .ime .rs .tsp .mz|DOS MZ executable and its descendants (including NE and PE)|
-|89 50 4E 47 0D 0A 1A 0A|0|PNG Image|.png|Image encoded in the Portable Network Graphics format|
-|37 7A BC AF 27 1C|0|7 Zip|.7z|7 Zip file format|
-|3C 3F 78 6D 6C 20|0|XML (UTF-8)|.xml|XML file format (UTF-8)|
-|3C 00 3F 00 78 00 6D 00 6C 00 20 00|0|XML (UTF-16 LE)|.xml|XML file format (UTF-16 LE)|
-|00 3C 00 3F 00 78 00 6D 00 6C 00 20|0|XML (UTF-16 BE)|.xml|XML file format (UTF-16 BE)|
-|50 4B 03 04|0|PK ZIP|.zip .aar .apk .docx .epub .ipa .jar .kmz .maff .msix .odp .ods .odt .pk3 .pk4 .pptx .usdz .vsdx .xlsx .xpi|Zip file format and formats based on it, such as EPUB, JAR, ODF, OOXML|
-|50 4B 05 06|0|PK ZIP (empty archive)|.zip .aar .apk .docx .epub .ipa .jar .kmz .maff .msix .odp .ods .odt .pk3 .pk4 .pptx .usdz .vsdx .xlsx .xpi|Zip file format and formats based on it, such as EPUB, JAR, ODF, OOXML|
-|50 4B 07 08|0|PK ZIP  (spanned archive)|.zip .aar .apk .docx .epub .ipa .jar .kmz .maff .msix .odp .ods .odt .pk3 .pk4 .pptx .usdz .vsdx .xlsx .xpi|Zip file format and formats based on it, such as EPUB, JAR, ODF, OOXML|
-|53 51 4C 69 74 65 20 66 6F 72 6D 61 74 20 33 00|0|SQLite Database|.sqlitedb .sqlite .db|SQLite database file|
-|00 00 01 00|0|Icon File|.ico|Computer icon encoded in ICO file format|
-|1F 9D|0|TAR ZIP|.z .tar.z|Compressed file (often tar zip) using Lempel-Ziv-Welch algorithm|
-|1F A0|0|TAR ZIP|.z .tar.z|Compressed file (often tar zip) using LZH algorithm|
-|42 5A 68|0|BZIP2|.bz2|Compressed file using Bzip2 algorithm|
-|75 73 74 61 72 00 30 30|257|TAR ZIP (POSIX)|.tar|Compressed file tar archive|
-|75 73 74 61 72 20 20 00|257|TAR ZIP (GNU)|.tar|Compressed file tar archive|
-|D0 CF 11 E0 A1 B1 1A E1|0|Microsoft Office File|.doc .xls .ppt .msi .msg|Compound File Binary Format, a container format defined by Microsoft COM. It can contain the equivalent of files and directories. It is used by Windows Installer and for documents in older versions of Microsoft Office. It can be used by other programs as well that rely on the COM and OLE API's.|
-|7B 5C 72 74 66 31|0|Rich Text|.rtf|Rich text file format|
-|4D 53 43 46|0|Microsoft Cabinet|.cab|Microsoft cabinet file|
-|47 49 46 38 37 61|0|GIF Image (GIF87a)|.gif|Image file encoded in the Graphics Interchange Format (GIF)|
-|47 49 46 38 39 61|0|GIF Image (GIF89a)|.gif|Image file encoded in the Graphics Interchange Format (GIF)|
-|49 49 2A 00|0|TIFF Image (little-endian)|.tif .tiff|Tagged Image File Format (TIFF)|
-|4D 4D 00 2A|0|TIFF Image (big-endian)|.tif .tiff|Tagged Image File Format (TIFF)|
-|FF D8 FF DB|0|JPEG Image|.jpg .jpeg|JPEG raw or in the JFIF or Exif file format|
-|FF D8 FF E0 00 10 4A 46 49 46 00 01|0|JPEG Image|.jpg .jpeg|JPEG raw or in the JFIF or Exif file format|
-|FF D8 FF EE|0|JPEG Image|.jpg .jpeg|JPEG raw or in the JFIF or Exif file format|
-|FF D8 FF E1 ?? ?? 45 78 69 66 00 00|0|JPEG Image|.jpg .jpeg|JPEG raw or in the JFIF or Exif file format|
-|FF D8 FF E0|0|JPEG Image|.jpg|JPEG raw or in the JFIF or Exif file format|
-|00 00 00 0C 6A 50 20 20 0D 0A 87 0A|0|JPEG Image|.jp2 .j2k .jpf .jpm .jpg2 .j2c .jpc .jpx .mj2|JPEG 2000 format|
-|FF 4F FF 51|0|JPEG Image|.jp2 .j2k .jpf .jpm .jpg2 .j2c .jpc .jpx .mj2|JPEG 2000 format|
-|52 61 72 21 1A 07 00|0|RAR ZIP (v1.50)|.rar|Roshal ARchive compressed archive v1.50 onwards|
-|52 61 72 21 1A 07 01 00|0|RAR ZIP (v5.00)|.rar|Roshal ARchive compressed archive v5.00 onwards|
-|25 21 50 53|0|PS Document|.ps|PostScript document|
-|25 21 50 53 2D 41 64 6F 62 65 2D 33 2E 30 20 45 50 53 46 2D 33 2E 30|0|EPS Document (v3.0)|.eps .epsf|Encapsulated PostScript file version 3.0|
-|25 21 50 53 2D 41 64 6F 62 65 2D 33 2E 31 20 45 50 53 46 2D 33 2E 30|0|EPS Document (v3.1)|.eps .epsf|Encapsulated PostScript file version 3.1|
-|49 54 53 46 03 00 00 00 60 00 00 00|0|CHM Help|.chm|MS Windows HtmlHelp Data|
-|25 50 44 46 2D|0|PDF Document|.pdf|PDF document|
-|52 49 46 46 ?? ?? ?? ?? 57 41 56 45|0|WAV File|.wav|Waveform Audio File Format|
-|52 49 46 46 ?? ?? ?? ?? 41 56 49 20|0|AVI File|.avi|Audio Video Interleave video format|
-|FF FB|0|MP3 File|.mp3|MPEG-1 Layer 3 file without an ID3 tag or with an ID3v1 tag (which is appended at the end of the file)|
-|FF F3|0|MP3 File|.mp3|MPEG-1 Layer 3 file without an ID3 tag or with an ID3v1 tag (which is appended at the end of the file)|
-|FF F2|0|MP3 File|.mp3|MPEG-1 Layer 3 file without an ID3 tag or with an ID3v1 tag (which is appended at the end of the file)|
-|49 44 33|0|MP3 File|.mp3|MP3 file with an ID3v2 container|
-|42 4D|0|BMP Image|.bmp .dib|BMP file, a bitmap format used mostly in the Windows world|
-|1F 8B|0|GZIP File|.gz .tar.gz|GZIP compressed file|
-|FD 37 7A 58 5A 00|0|XZ File|.xz .tar.xz|XZ compression utility using LZMA2 compression|
 
 ### Examples <a name="examples"></a>
 
@@ -266,25 +213,75 @@ public ISettingsReader<ProjectSettings> Reader { get; set; }
 public ISettingsWriter<ProjectSettings> Writer { get; set; }
 ```
 
-<div id="framework"/>
-### Framework
+### Signatures <a name="signatures"></a>
+
+In this section please find the list of all default file signatures supported by this library at 
+the moment.
+
+|Signature|Offset|Name|Extensions|Remarks|
+|---|---|---|---|---|
+|4D 5A|0|Executable|.exe .scr .sys .dll .fon .cpl .iec .ime .rs .tsp .mz|DOS MZ executable and its descendants (including NE and PE)|
+|89 50 4E 47 0D 0A 1A 0A|0|PNG Image|.png|Image encoded in the Portable Network Graphics format|
+|37 7A BC AF 27 1C|0|7 Zip|.7z|7 Zip file format|
+|3C 3F 78 6D 6C 20|0|XML (UTF-8)|.xml|XML file format (UTF-8)|
+|3C 00 3F 00 78 00 6D 00 6C 00 20 00|0|XML (UTF-16 LE)|.xml|XML file format (UTF-16 LE)|
+|00 3C 00 3F 00 78 00 6D 00 6C 00 20|0|XML (UTF-16 BE)|.xml|XML file format (UTF-16 BE)|
+|50 4B 03 04|0|PK ZIP|.zip .aar .apk .docx .epub .ipa .jar .kmz .maff .msix .odp .ods .odt .pk3 .pk4 .pptx .usdz .vsdx .xlsx .xpi|Zip file format and formats based on it, such as EPUB, JAR, ODF, OOXML|
+|50 4B 05 06|0|PK ZIP (empty archive)|.zip .aar .apk .docx .epub .ipa .jar .kmz .maff .msix .odp .ods .odt .pk3 .pk4 .pptx .usdz .vsdx .xlsx .xpi|Zip file format and formats based on it, such as EPUB, JAR, ODF, OOXML|
+|50 4B 07 08|0|PK ZIP  (spanned archive)|.zip .aar .apk .docx .epub .ipa .jar .kmz .maff .msix .odp .ods .odt .pk3 .pk4 .pptx .usdz .vsdx .xlsx .xpi|Zip file format and formats based on it, such as EPUB, JAR, ODF, OOXML|
+|53 51 4C 69 74 65 20 66 6F 72 6D 61 74 20 33 00|0|SQLite Database|.sqlitedb .sqlite .db|SQLite database file|
+|00 00 01 00|0|Icon File|.ico|Computer icon encoded in ICO file format|
+|1F 9D|0|TAR ZIP|.z .tar.z|Compressed file (often tar zip) using Lempel-Ziv-Welch algorithm|
+|1F A0|0|TAR ZIP|.z .tar.z|Compressed file (often tar zip) using LZH algorithm|
+|42 5A 68|0|BZIP2|.bz2|Compressed file using Bzip2 algorithm|
+|75 73 74 61 72 00 30 30|257|TAR ZIP (POSIX)|.tar|Compressed file tar archive|
+|75 73 74 61 72 20 20 00|257|TAR ZIP (GNU)|.tar|Compressed file tar archive|
+|D0 CF 11 E0 A1 B1 1A E1|0|Microsoft Office File|.doc .xls .ppt .msi .msg|Compound File Binary Format, a container format defined by Microsoft COM. It can contain the equivalent of files and directories. It is used by Windows Installer and for documents in older versions of Microsoft Office. It can be used by other programs as well that rely on the COM and OLE API's.|
+|7B 5C 72 74 66 31|0|Rich Text|.rtf|Rich text file format|
+|4D 53 43 46|0|Microsoft Cabinet|.cab|Microsoft cabinet file|
+|47 49 46 38 37 61|0|GIF Image (GIF87a)|.gif|Image file encoded in the Graphics Interchange Format (GIF)|
+|47 49 46 38 39 61|0|GIF Image (GIF89a)|.gif|Image file encoded in the Graphics Interchange Format (GIF)|
+|49 49 2A 00|0|TIFF Image (little-endian)|.tif .tiff|Tagged Image File Format (TIFF)|
+|4D 4D 00 2A|0|TIFF Image (big-endian)|.tif .tiff|Tagged Image File Format (TIFF)|
+|FF D8 FF DB|0|JPEG Image|.jpg .jpeg|JPEG raw or in the JFIF or Exif file format|
+|FF D8 FF E0 00 10 4A 46 49 46 00 01|0|JPEG Image|.jpg .jpeg|JPEG raw or in the JFIF or Exif file format|
+|FF D8 FF EE|0|JPEG Image|.jpg .jpeg|JPEG raw or in the JFIF or Exif file format|
+|FF D8 FF E1 ?? ?? 45 78 69 66 00 00|0|JPEG Image|.jpg .jpeg|JPEG raw or in the JFIF or Exif file format|
+|FF D8 FF E0|0|JPEG Image|.jpg|JPEG raw or in the JFIF or Exif file format|
+|00 00 00 0C 6A 50 20 20 0D 0A 87 0A|0|JPEG Image|.jp2 .j2k .jpf .jpm .jpg2 .j2c .jpc .jpx .mj2|JPEG 2000 format|
+|FF 4F FF 51|0|JPEG Image|.jp2 .j2k .jpf .jpm .jpg2 .j2c .jpc .jpx .mj2|JPEG 2000 format|
+|52 61 72 21 1A 07 00|0|RAR ZIP (v1.50)|.rar|Roshal ARchive compressed archive v1.50 onwards|
+|52 61 72 21 1A 07 01 00|0|RAR ZIP (v5.00)|.rar|Roshal ARchive compressed archive v5.00 onwards|
+|25 21 50 53|0|PS Document|.ps|PostScript document|
+|25 21 50 53 2D 41 64 6F 62 65 2D 33 2E 30 20 45 50 53 46 2D 33 2E 30|0|EPS Document (v3.0)|.eps .epsf|Encapsulated PostScript file version 3.0|
+|25 21 50 53 2D 41 64 6F 62 65 2D 33 2E 31 20 45 50 53 46 2D 33 2E 30|0|EPS Document (v3.1)|.eps .epsf|Encapsulated PostScript file version 3.1|
+|49 54 53 46 03 00 00 00 60 00 00 00|0|CHM Help|.chm|MS Windows HtmlHelp Data|
+|25 50 44 46 2D|0|PDF Document|.pdf|PDF document|
+|52 49 46 46 ?? ?? ?? ?? 57 41 56 45|0|WAV File|.wav|Waveform Audio File Format|
+|52 49 46 46 ?? ?? ?? ?? 41 56 49 20|0|AVI File|.avi|Audio Video Interleave video format|
+|FF FB|0|MP3 File|.mp3|MPEG-1 Layer 3 file without an ID3 tag or with an ID3v1 tag (which is appended at the end of the file)|
+|FF F3|0|MP3 File|.mp3|MPEG-1 Layer 3 file without an ID3 tag or with an ID3v1 tag (which is appended at the end of the file)|
+|FF F2|0|MP3 File|.mp3|MPEG-1 Layer 3 file without an ID3 tag or with an ID3v1 tag (which is appended at the end of the file)|
+|49 44 33|0|MP3 File|.mp3|MP3 file with an ID3v2 container|
+|42 4D|0|BMP Image|.bmp .dib|BMP file, a bitmap format used mostly in the Windows world|
+|1F 8B|0|GZIP File|.gz .tar.gz|GZIP compressed file|
+|FD 37 7A 58 5A 00|0|XZ File|.xz .tar.xz|XZ compression utility using LZMA2 compression|
+
+### Framework <a name="framework"></a>
 
 Current target framework of this library is the _.NET Standard v2.0_.
 
-<div id="licensing"/>
-### Licensing
+### Licensing <a name="licensing"></a>
 
 The software has been published under the terms of _MIT License_.
 
-<div id="downloads"/>
-### Downloads
+### Downloads <a name="downloads"></a>
 
 The latest release can be obtained from [https://github.com/akesseler/Plexdata.FileSignature.Analyzer/releases/latest](https://github.com/akesseler/Plexdata.FileSignature.Analyzer/releases/latest).
 
 The main branch can be downloaded as ZIP from [https://github.com/akesseler/Plexdata.FileSignature.Analyzer/archive/master.zip](https://github.com/akesseler/Plexdata.FileSignature.Analyzer/archive/master.zip).
 
-<div id="documentation"/>
-### Documentation
+### Documentation <a name="documentation"></a>
 
 The documentation with an overview, an introduction as well as examples is available under [https://akesseler.github.io/Plexdata.FileSignature.Analyzer](https://akesseler.github.io/Plexdata.FileSignature.Analyzer/).
 
