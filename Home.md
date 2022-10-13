@@ -19,25 +19,6 @@
 
 
 
-D0 CF 11 E0 A1 B1 1A E1 mit ins default rein ist word doc und xls etc...
-
-
-
-The idea is to have a tool that checks the file content for a particular byte sequence to verify that an extension fits the file type.
-
-Sortierung nach Signsture ist erforderlich und zwar die längste zuerst... Bsp.:
-
-00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 01 42 44
-00 01 44 54
-00 
-
-Auf BOM eventuell rücksicht nehmen: (auf wikipedia gab es keine anderen Signaturen, bei denen so was am "Anfang" stand)
-EF BB BF:		utf-8
-FF FE:			utf-16 le
-FE FF:			utf-16 be
-FF FE 00 00:	utf-32 le
-00 00 FE FF:	utf-32 be
 
 
 
@@ -67,7 +48,9 @@ see: https://en.wikipedia.org/wiki/List_of_file_signatures
 
 ## Plexdata File Signature Analyzer
 
-The _Plexdata File Signature Analyzer_ is a utility to analyze binary signatures of any file type.
+The idea is to have a tool that checks the file content for a particular byte sequence to verify 
+that a file extension fits the actual file type. The _Plexdata File Signature Analyzer_ represents 
+such a utility that analyzes binary signatures of any file type.
 
 ## Table of Contents
 
@@ -111,6 +94,9 @@ sequences are skipped automatically.
 |FF FE 00 00|UTF-32 LE|
 |00 00 FE FF|UTF-32 BE|
 
+Good to know, dependency injection via interface `IServiceCollection` (available in `Microsoft.Extensions.DependencyInjection`)
+is supported as well. How to use dependency injection is explained in section [Dependency Injection](#dependencies).
+
 Unfortunately, only one signature setup with just one single offset is supported per file type. But 
 this might change in future versions.
 
@@ -118,8 +104,9 @@ this might change in future versions.
 
 #### Simple Usage
 
-The example below shows how to use the functionality of the _Plexdata File Signature Analyzer_ library. Keep in mind, this 
-example assumes a user defined data model named `ProgramSettings` with one property named `Title`.
+The example below shows how to use the functionality of the _Plexdata File Signature Analyzer_ library. 
+Keep in mind, this example assumes a user defined data model named `ProgramSettings` with one property 
+named `Title`.
 
 ```
 var options = SettingsFactory.Create<ISettingsOptions>(
@@ -151,74 +138,54 @@ After that it is tried to save that data model into the settings file referenced
 
 If the code above is executed twice, the previously created settings file will be loaded from the executable´s directory.
 
-#### Dependency Injection
+#### Dependency Injection <a name="dependencies"></a>
 
-In this section it is wanted to show how _Plexdata File Signature Analyzer_ can be used together with _Dependency Injection_.
-The example below uses Unity as dependency container as well as as a typical container registration extension method. The 
-scenario discussed in this example shows the registration of a settings file that only includes special project settings.
-Furthermore, the model `ProjectSettings` is assumed. This model is indeed not a part of the _Plexdata File Signature Analyzer_ 
-library.
+In this section it is wanted to show how _Plexdata File Signature Analyzer_ can be used together with 
+_Dependency Injection_. The example below uses `IServiceCollection` as dependency container as well as 
+a typical container registration extension method.
+
+The scenario discussed below shows the registration of a simple _Console_ program as well as all interfaces of 
+the _Plexdata File Signature Analyzer_.
 
 ```
-public static IUnityContainer PerformRegistration(this IUnityContainer container)
+class Program
 {
-    if (container == null)
+    static void Main(String[] _)
     {
-        return container;
+        CultureInfo.CurrentCulture = new CultureInfo("en-US");
+        Console.OutputEncoding = Encoding.UTF8;
+
+        IServiceCollection services = new ServiceCollection();
+
+        services.AddTransient<Program, Program>();
+        services.RegisterSignatureAnalyzer();
+
+        IServiceProvider provider = services.BuildServiceProvider();
+
+        provider.GetService<Program>().Run();
     }
 
-    container.RegisterFactory<ISettingsOptions>("ProjectSettingsOptions",
-        x => SettingsFactory.Create<ISettingsOptions>(
-            SettingsPattern.JsonPattern, StorageLocation.ExecutableFolder, "project.data"
-        ));
+    private readonly IFileSignatureAnalyzer analyzer;
+    private readonly IFileSignatureFactory factory;
 
-    container.RegisterFactory<ISettingsReader<ProjectSettings>>("ProjectSettingsReader",
-        x => SettingsFactory.Create<ISettingsReader<ProjectSettings>>());
+    public Program(IFileSignatureFactory factory, IFileSignatureAnalyzer analyzer)
+    {
+        this.factory = factory ?? throw new ArgumentNullException(nameof(factory));
+        this.analyzer = analyzer ?? throw new ArgumentNullException(nameof(analyzer));
+    }
 
-    container.RegisterFactory<ISettingsWriter<ProjectSettings>>("ProjectSettingsWriter",
-        x => SettingsFactory.Create<ISettingsWriter<ProjectSettings>>());
-
-    return container;
+    private void Run()
+    {
+        // The doing..
+    }
 }
 ```
 
-As show above first of all the factory for `ISettingsOptions` is registered with a specific name called `"ProjectSettingsOptions"` 
-is registered. The factory method `SettingsFactory.Create()` contains a list of parameters that are used to initialize each 
-instance of `ISettingsOptions`. With a closer look at these parameters the underlying settings file is of type JSON, and is 
-located inside the directory of the executing assembly, and uses the extension `"project.data"`.
-
-As next the factories for `ISettingsReader` and `ISettingsWriter` are registered. Both registrations using a custom defined 
-data model maned `ProjectSettings`. Additionally, these factories are registered under the names `"ProjectSettingsReader"` 
-and `"ProjectSettingsWriter"`. Finally, both registrations do not take any additional parameter.
-
-With the above dependency container registration in mind, it becomes possible to inject these interface into other classes.
-
-Here an example of constructor injection.
-
-```
-public MyProjectSettingsManager(
-    [Dependency("ProjectSettingsOptions")] ISettingsOptions options,
-    [Dependency("ProjectSettingsReader")] ISettingsReader<ProjectSettings> reader,
-    [Dependency("ProjectSettingsWriter")] ISettingsWriter<ProjectSettings> writer)
-{
-    this.options = options ?? throw new ArgumentNullException(nameof(options));
-    this.reader = reader ?? throw new ArgumentNullException(nameof(reader));
-    this.writer = writer ?? throw new ArgumentNullException(nameof(writer));
-}
-```
-
-As next an example of property injection, that works pretty much alike.
-
-```
-[Dependency("ProjectSettingsOptions")]
-public ISettingsOptions Options { get; set; }
-
-[Dependency("ProjectSettingsReader")] 
-public ISettingsReader<ProjectSettings> Reader { get; set; }
-
-[Dependency("ProjectSettingsWriter")] 
-public ISettingsWriter<ProjectSettings> Writer { get; set; }
-```
+As show above, first of all an instance of `IServiceCollection` is created and class `Program` is 
+registered as _Transient_. Thereafter, extension method `RegisterSignatureAnalyzer()` is called which 
+automatically does the registration of all interfaces of the _Plexdata File Signature Analyzer_. 
+Finally, class `Program` is instantiated and executed just by calling `provider.GetService<Program>().Run();` 
+The rest is done by the container injector.
 
 ### Signatures <a name="signatures"></a>
 
