@@ -15,25 +15,7 @@
 
 
 
-Features
 
-Byte Order Mark (BOM) is skipped automatically.
-
-Visions
-
-Features listed below might be implemented in later versions:
-
-* Support of multiple signatures per file type.
-* Support of multiple offsets per file type.
-* Combination of multiple signatures with multiple offsets, such as combine them with an AND or an OR operation.
-* Finding a file signature at the end of file.
-* Finding repeated file signatures at every n'th byte offset.
-
-Known Issues
-
-There are some exception that are not (yet) supported. These exceptions are, for example, 
-searching from the back, several alternative signatures, multiple offsets within same file, 
-respecting byte endianness, and maybe more.
 
 
 
@@ -87,25 +69,50 @@ see: https://en.wikipedia.org/wiki/List_of_file_signatures
 
 The _Plexdata File Signature Analyzer_ is a utility to analyze binary signatures of any file type.
 
+## Table of Contents
+
+1. [Licensing](#licensing)
+1. [Framework](#framework)
+1. [Features] (#features)
+1. [Examples](#examples)
+1. [Signatures](#signatures)
+1. [Downloads](#downloads)
+1. [Documentation](#documentation)
+1. [Known Issues](#issues)
+1. [Visions](#visions)
+
+
+### Licensing <a name="licensing"></a>
+
+The software has been published under the terms of _MIT License_.
+
+### Framework <a name="framework"></a>
+
+Current target framework of this library is the _.NET Standard v2.0_.
+
+### Features <a name="features"></a>
+
 Main feature of this library is that users are able to define their own signature setups. But this 
-library provides a default signature setup as well.
+library provides a set of [default signatures](#signatures) setup as well.
 
 Another feature is the possibility to use signature placeholders. This might be very useful in cases 
 when only a portion of a byte sequence describes a file signature. An example of such use case is for 
 instance a version number within a file signature. Such a version number might be independent of a 
 particular file signature and can vary from file to file.
 
+Furthermore, files with _Byte Order Mark_ (BOM) are also supported. This means each of following BOM 
+sequences are skipped automatically.
+
+|Bytes|Name|
+|---|---|
+|EF BB BF|UTF-8|
+|FF FE|UTF-16 LE|
+|FE FF|UTF-16 BE|
+|FF FE 00 00|UTF-32 LE|
+|00 00 FE FF|UTF-32 BE|
+
 Unfortunately, only one signature setup with just one single offset is supported per file type. But 
 this might change in future versions.
-
-## Table of Contents
-
-1. [Examples](#examples)
-1. [Signatures](#signatures)
-1. [Framework](#framework)
-1. [Licensing](#licensing)
-1. [Downloads](#downloads)
-1. [Documentation](#documentation)
 
 ### Examples <a name="examples"></a>
 
@@ -267,14 +274,6 @@ the moment.
 |1F 8B|0|GZIP File|.gz .tar.gz|GZIP compressed file|
 |FD 37 7A 58 5A 00|0|XZ File|.xz .tar.xz|XZ compression utility using LZMA2 compression|
 
-### Framework <a name="framework"></a>
-
-Current target framework of this library is the _.NET Standard v2.0_.
-
-### Licensing <a name="licensing"></a>
-
-The software has been published under the terms of _MIT License_.
-
 ### Downloads <a name="downloads"></a>
 
 The latest release can be obtained from [https://github.com/akesseler/Plexdata.FileSignature.Analyzer/releases/latest](https://github.com/akesseler/Plexdata.FileSignature.Analyzer/releases/latest).
@@ -283,7 +282,22 @@ The main branch can be downloaded as ZIP from [https://github.com/akesseler/Plex
 
 ### Documentation <a name="documentation"></a>
 
-The documentation with an overview, an introduction as well as examples is available under [https://akesseler.github.io/Plexdata.FileSignature.Analyzer](https://akesseler.github.io/Plexdata.FileSignature.Analyzer/).
-
 The full API documentation is available as Wiki and can be read under [https://github.com/akesseler/Plexdata.FileSignature.Analyzer/wiki](https://github.com/akesseler/Plexdata.FileSignature.Analyzer/wiki).
+
+### Known Issues <a name="issues"></a>
+
+There are some exception that are not (yet) supported. These exceptions are, for example, 
+searching from the back, several alternative signatures, multiple offsets within same file, 
+respecting byte endianness, and maybe more.
+
+### Visions <a name="visions"></a>
+
+Features listed below might be implemented in later versions:
+
+* Support of multiple signatures per file type.
+* Support of multiple offsets per file type.
+* Combination of multiple signatures with multiple offsets, such as combine them with an AND or an OR operation.
+* Finding a file signature at the end of file.
+* Finding repeated file signatures at every n'th byte offset.
+
 
