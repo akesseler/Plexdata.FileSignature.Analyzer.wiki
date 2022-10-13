@@ -55,12 +55,12 @@ such a utility that analyzes binary signatures of any file type.
 ## Table of Contents
 
 1. [Licensing](#licensing)
-1. [Framework](#framework)
 1. [Features](#features)
 1. [Examples](#examples)
 1. [Signatures](#signatures)
-1. [Downloads](#downloads)
 1. [Documentation](#documentation)
+1. [Framework](#framework)
+1. [Downloads](#downloads)
 1. [Known Issues](#issues)
 1. [Visions](#visions)
 
@@ -68,10 +68,6 @@ such a utility that analyzes binary signatures of any file type.
 ### Licensing <a name="licensing"></a>
 
 The software has been published under the terms of _MIT License_.
-
-### Framework <a name="framework"></a>
-
-Current target framework of this library is the _.NET Standard v2.0_.
 
 ### Features <a name="features"></a>
 
@@ -104,39 +100,61 @@ this might change in future versions.
 
 #### Simple Usage
 
-The example below shows how to use the functionality of the _Plexdata File Signature Analyzer_ library. 
-Keep in mind, this example assumes a user defined data model named `ProgramSettings` with one property 
-named `Title`.
+The example below shows how to use the _Plexdata File Signature Analyzer_ together with all 
+predefined default signatures.
 
 ```
-var options = SettingsFactory.Create<ISettingsOptions>(
-    SettingsPattern.JsonPattern, StorageLocation.ExecutableFolder, "program.settings");
-
-Console.WriteLine(options.GetFullPath());
-
-var reader = SettingsFactory.Create<ISettingsReader<ProgramSettings>>();
-
-if (!reader.TryRead(options, out ProgramSettings settings))
+private void Run()
 {
-    settings = new ProgramSettings() { Title = "My Title" };
+    Console.Write("Input a fully qualified file name: ");
+    String filename = Console.ReadLine();
+
+    IEnumerable<IAnalyzerResult> result = this.analyzer.Analyze(filename, this.factory.CreateDefaultSignatures());
+
+    Console.WriteLine("The analysis result is:");
+    Console.WriteLine(String.Join(Environment.NewLine, result.Select(x => x.ToString())));
+    Console.ReadKey();
 }
-
-Console.WriteLine(settings.Title);
-
-var writer = SettingsFactory.Create<ISettingsWriter<ProgramSettings>>();
-
-writer.TryWrite(options, settings);
 ```
 
-As shown in example above, _Plexdata File Signature Analyzer_ firstly tries to read a settings file of type JSON, with an 
-extension of `program.settings` and within the executable´s directory.
+As shown above, the _Plexdata File Signature Analyzer_ just uses the list of default signatures by 
+getting them from the `IFileSignatureFactory`. For more information about supported default signatures 
+see section [Signatures](#signatures).
 
-If this was not possible (because of that file does not yet exist) an instance of the user defined data model is created 
-manually.
+### Signature Configuration
 
-After that it is tried to save that data model into the settings file referenced by created `options`.
+In this example is shown how to define an own signature list as well as how to use it with together with 
+the _Plexdata File Signature Analyzer_ library. 
 
-If the code above is executed twice, the previously created settings file will be loaded from the executable´s directory.
+```
+private void Run()
+{
+    Console.Write("Input a fully qualified file name: ");
+    String filename = Console.ReadLine();
+
+    IEnumerable<IFileSignature> signatures = new List<FileSignature>()
+    {
+        new FileSignature()
+        {
+            Name       = "Executable",
+            Remarks    = "DOS MZ executable and its descendants (including NE and PE)",
+            Extensions = "exe,scr,sys,dll,fon,cpl,iec,ime,rs,tsp,mz",
+            Signature  = "4D 5A",
+        }
+    };
+
+    IEnumerable<IAnalyzerResult> result = this.analyzer.Analyze(filename, signatures);
+
+    Console.WriteLine("The analysis result is:");
+    Console.WriteLine(String.Join(Environment.NewLine, result.Select(x => x.ToString())));
+    Console.ReadKey();
+}
+```
+
+The only thing to do is to create an own list of instances of `IFileSignature` and to provide 
+it as parameter of method call `Analyze()`. Such a user defined signature list could come from 
+a configuration file. for example.
+
 
 #### Dependency Injection <a name="dependencies"></a>
 
@@ -190,7 +208,9 @@ The rest is done by the container injector.
 ### Signatures <a name="signatures"></a>
 
 In this section please find the list of all default file signatures supported by this library at 
-the moment.
+the moment. Right here please note, the list below is incomplete and just supports pretty common 
+file types. More information about other file signatures can be found on the Internet as well as 
+on [Wikipedia](https://en.wikipedia.org/wiki/List_of_file_signatures).
 
 |Signature|Offset|Name|Extensions|Remarks|
 |---|---|---|---|---|
@@ -241,15 +261,19 @@ the moment.
 |1F 8B|0|GZIP File|.gz .tar.gz|GZIP compressed file|
 |FD 37 7A 58 5A 00|0|XZ File|.xz .tar.xz|XZ compression utility using LZMA2 compression|
 
+### Documentation <a name="documentation"></a>
+
+The full API documentation is available as Wiki and can be read under [https://github.com/akesseler/Plexdata.FileSignature.Analyzer/wiki](https://github.com/akesseler/Plexdata.FileSignature.Analyzer/wiki).
+
+### Framework <a name="framework"></a>
+
+Current target framework of this library is the _.NET Standard v2.0_.
+
 ### Downloads <a name="downloads"></a>
 
 The latest release can be obtained from [https://github.com/akesseler/Plexdata.FileSignature.Analyzer/releases/latest](https://github.com/akesseler/Plexdata.FileSignature.Analyzer/releases/latest).
 
 The main branch can be downloaded as ZIP from [https://github.com/akesseler/Plexdata.FileSignature.Analyzer/archive/master.zip](https://github.com/akesseler/Plexdata.FileSignature.Analyzer/archive/master.zip).
-
-### Documentation <a name="documentation"></a>
-
-The full API documentation is available as Wiki and can be read under [https://github.com/akesseler/Plexdata.FileSignature.Analyzer/wiki](https://github.com/akesseler/Plexdata.FileSignature.Analyzer/wiki).
 
 ### Known Issues <a name="issues"></a>
 
@@ -259,11 +283,12 @@ respecting byte endianness, and maybe more.
 
 ### Visions <a name="visions"></a>
 
-Features listed below might be implemented in later versions:
+Functions respectively features listed below might be provided in later versions.
 
 * Support of multiple signatures per file type.
 * Support of multiple offsets per file type.
-* Combination of multiple signatures with multiple offsets, such as combine them with an AND or an OR operation.
+* Combination of multiple signatures with multiple offsets.
+  * Combine them with an AND or an OR operation.
 * Finding a file signature at the end of file.
 * Finding repeated file signatures at every n'th byte offset.
 
